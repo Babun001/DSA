@@ -32,7 +32,6 @@ import java.util.*;
 public class DeadLineAndProfit {
 
     static int[] getProfit(int[][] a) {
-        int[] result = new int[2];
 
         Arrays.sort(a, (c, b) -> Integer.compare(b[2], c[2]));
 
@@ -53,11 +52,11 @@ public class DeadLineAndProfit {
                 maxProfit += a[i][2];
                 count++;
             } else {
-                for (int j = a[i][1] - 1; j >= 0; j--) {
+                for (int j = a[i][1] - 1; j > 0; j--) {
                     if (deadLineArr[j] == -1) {
                         deadLineArr[j] = a[i][1];
-                    } else {
-                        j--;
+                        maxProfit += a[i][2];
+                        count++;
                     }
                 }
             }
@@ -66,13 +65,12 @@ public class DeadLineAndProfit {
     }
 
     public static void main(String[] args) {
-        int[][] jobs = {
-                { 1, 5, 10 },
-                { 2, 4, 40 },
-                { 3, 3, 30 },
-                { 4, 2, 20 },
-                { 5, 1, 50 }
-        };
+      int[][] jobs = {
+    {1, 3, 50},
+    {2, 1, 10},
+    {3, 2, 20},
+    {4, 2, 30}
+};
 
         int[] a = getProfit(jobs);
         for (int e : a)
